@@ -197,31 +197,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </div>
     </section>
     ),
-    payment: (
-    <section id="payment" className="payment">
-      <div className="wrap">
-        <div className="section-head">
-          <div className="section-label">{d.payment.label}</div>
-          <h2 className="section-title">{d.payment.title}</h2>
-          <p>{d.payment.intro}</p>
-        </div>
-        <ol className="pay-track" style={{ "--n": d.payment.items.length } as React.CSSProperties}>
-          <li className="pay-cargo" aria-hidden="true" />
-          {d.payment.items.map((it, i) => {
-            const pct = it.t.match(/\d+\s?%/)?.[0];
-            return (
-              <li className="pay-stop" key={it.t}>
-                <span className="pay-dot">{String(i + 1).padStart(2, "0")}</span>
-                {pct ? <b className="pay-pct" dir="ltr">{pct.replace(/\s/, "")}</b> : <b className="pay-pct pay-pct-blank" aria-hidden="true" />}
-                <h3>{it.t}</h3>
-                <p>{it.d}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-    ),
+    // Payment terms are agreed per client, so they are not published on the site.
+    payment: null,
     faq: (
     <section id="faq" className="alt">
       <div className="wrap faq-wrap">

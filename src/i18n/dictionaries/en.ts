@@ -74,7 +74,7 @@ export const en = {
     steps: [
       { t: "Sourcing", d: "We search and compare manufacturers across China for your spec and volume." },
       { t: "Quotes & samples", d: "Comparable quotations and samples, with the supplier's documents." },
-      { t: "QC before shipment", d: "Goods checked against the agreed spec before the balance is due." },
+      { t: "QC before shipment", d: "Goods checked against the agreed spec before shipment." },
       { t: "Export shipping", d: "Shipped to your port through our logistics partners." },
     ],
     docsLabel: "Documents",
@@ -265,8 +265,7 @@ export const en = {
       { q: "Do you serve Arabic- and French-speaking buyers?", a: "Yes. We communicate and quote in English, Arabic and French, and prepare documents for Gulf, North African, Francophone African and European customs." },
       { q: "What is the minimum order quantity?", a: "MOQs are negotiated directly with each supplier. We handle single-container trial orders as well as recurring monthly-tonnage contracts." },
       { q: "Do you only source from Guangdong?", a: "No. Our office is in Foshan, Guangdong, but we source from manufacturers all over China, compare them for you, and ship the goods to your port." },
-      { q: "What are Oryvchem's payment terms?", a: "50% deposit when you confirm the order, and the 50% balance after the goods pass our quality check, before they are released for shipping." },
-      { q: "Do you check quality before shipment?", a: "Yes. We take care of quality control: we check the goods against the agreed specification before shipment and send you the results. The balance is only due once the goods pass this check." },
+     { q: "Do you check quality before shipment?", a: "Yes. We take care of quality control: we check the goods against the agreed specification before shipment and send you the results." },
       { q: "Who runs Oryvchem?", a: "Oryvchem is led by its CEO, Houda Chorfi." },
     ],
   },
