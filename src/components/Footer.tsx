@@ -4,6 +4,7 @@ import type { Dict } from "@/i18n/dictionaries";
 import type { Category } from "@/lib/categories";
 import { FooterPageLinks } from "./PageLinks";
 import { socialLinks, type SiteSettings } from "@/lib/settings";
+import { isOtherProduct } from "@/lib/site";
 
 const SOCIAL_LABEL = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube" } as const;
 
@@ -18,7 +19,8 @@ export function Footer({ locale, d, cats, site }: { locale: Locale; d: Dict; cat
         <nav aria-label={d.product.products}>
           <h3 className="foot-h">{d.product.products}</h3>
           <ul>
-            {cats.map((c) => (
+            {/* Industrial categories first, "other" products (kept off the home grid) after them. */}
+            {[...cats.filter((c) => !isOtherProduct(c.slug)), ...cats.filter((c) => isOtherProduct(c.slug))].map((c) => (
               <li key={c.slug}><Link href={`/${locale}/products/${c.slug}`}>{c.name}</Link></li>
             ))}
             <li><Link href={`/${locale}/insights`}>{d.nav.insights}</Link></li>

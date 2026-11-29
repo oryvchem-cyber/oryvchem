@@ -39,6 +39,8 @@ export const fr: Dict = {
     menu: "Menu",
     language: "Langue",
     skip: "Aller au contenu",
+    more: "Plus",
+    quoteShort: "Devis",
   },
   hero: {
     eyebrow: "BUREAU DE SOURCING — FOSHAN, GUANGDONG",
@@ -62,6 +64,26 @@ export const fr: Dict = {
       stamp: "Documents demandés au fournisseur",
       sample: "Document type, présenté à titre d'illustration.",
     },
+  },
+  trust: {
+    stats: [
+      ["Catégories de produits principales", "Céramique · traitement de l'eau · tensioactifs · plastiques · peintures · textile"],
+      ["Fiches produits avec spécifications types", "CAS, code SH, qualité et emballage"],
+      ["Langues de travail", "English · العربية · Français · 中文"],
+      ["Régions d'export", "Golfe · Afrique du Nord · Afrique francophone · Europe"],
+    ] as [string, string][],
+    label: "NOTRE MÉTHODE",
+    title: "De votre cahier des charges à votre port",
+    steps: [
+      { t: "Sourcing", d: "Nous recherchons et comparons des fabricants dans toute la Chine selon votre spécification et votre volume." },
+      { t: "Devis et échantillons", d: "Des devis comparables et des échantillons, avec les documents du fournisseur." },
+      { t: "Contrôle qualité avant expédition", d: "Marchandise vérifiée selon la spécification convenue avant le paiement du solde." },
+      { t: "Expédition export", d: "Expédiée jusqu'à votre port via nos partenaires logistiques." },
+    ],
+    docsLabel: "Documents",
+    docs: ["COA", "MSDS / FDS", "TDS"],
+    docsNote: "sur demande, lorsque le fournisseur les fournit",
+    inspection: "Inspection par un tiers (ex. SGS) possible, aux frais de l'acheteur",
   },
   ticker: [
     "Kaolin", "Feldspath", "PAC 1327-41-9", "Acide citrique 77-92-9", "LABSA", "SLES", "Dioxyde de titane 13463-67-7",
@@ -89,6 +111,7 @@ export const fr: Dict = {
     intro:
       "Nous achetons au plus près des usines qui consomment ces intrants, ce qui réduit les délais et les coûts de fret pour les catégories ci-dessous.",
     more: "Voir la catégorie",
+    other: "Autres produits",
     items: {
       "ceramic-raw-materials": cat(
         "Matières premières céramiques",

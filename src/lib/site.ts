@@ -35,3 +35,11 @@ export const categoryCodes: Record<CategorySlug, string> = {
 export function isCategory(v: string): v is CategorySlug {
   return (categorySlugs as readonly string[]).includes(v);
 }
+
+/**
+ * Categories that stay live (page, URL, sitemap, footer) but are kept out of the home page's
+ * industrial category grid, so the grid reads as one coherent industrial range.
+ * They are linked from an "Other products" line under the grid instead.
+ */
+export const otherProductSlugs: readonly string[] = ["hookah-charcoal"];
+export const isOtherProduct = (slug: string) => otherProductSlugs.includes(slug);

@@ -37,6 +37,8 @@ export const en = {
     menu: "Menu",
     language: "Language",
     skip: "Skip to content",
+    more: "More",
+    quoteShort: "Get a quote",
   },
   hero: {
     eyebrow: "SOURCING OFFICE — FOSHAN, GUANGDONG",
@@ -60,6 +62,26 @@ export const en = {
       stamp: "Documents requested from the supplier",
       sample: "Sample document, shown for illustration.",
     },
+  },
+  trust: {
+    stats: [
+      ["Core product categories", "Ceramics · water treatment · surfactants · plastics · paints · textiles"],
+      ["Product pages with typical specs", "CAS, HS code, grade and packing"],
+      ["Working languages", "English · العربية · Français · 中文"],
+      ["Export regions", "Gulf · North Africa · Francophone Africa · Europe"],
+    ] as [string, string][],
+    label: "HOW WE WORK",
+    title: "From your specification to your port",
+    steps: [
+      { t: "Sourcing", d: "We search and compare manufacturers across China for your spec and volume." },
+      { t: "Quotes & samples", d: "Comparable quotations and samples, with the supplier's documents." },
+      { t: "QC before shipment", d: "Goods checked against the agreed spec before the balance is due." },
+      { t: "Export shipping", d: "Shipped to your port through our logistics partners." },
+    ],
+    docsLabel: "Documents",
+    docs: ["COA", "MSDS / SDS", "TDS"],
+    docsNote: "on request, where the supplier provides them",
+    inspection: "Third-party inspection (e.g. SGS) available at the buyer's cost",
   },
   ticker: [
     "Kaolin", "Feldspar", "PAC 1327-41-9", "Citric acid 77-92-9", "LABSA", "SLES", "Titanium dioxide 13463-67-7",
@@ -87,6 +109,7 @@ export const en = {
     intro:
       "We source close to the factories that consume these inputs, which keeps lead times and freight costs down for the categories below.",
     more: "Explore category",
+    other: "Other products",
     items: {
       "ceramic-raw-materials": cat(
         "Ceramic raw materials",

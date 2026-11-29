@@ -11,7 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/lib/jsonld";
 import { homeSchema } from "@/lib/schema";
 import { InquiryForm } from "@/components/InquiryForm";
-import { MaterialWall, CATEGORY_COVERS } from "@/components/MaterialWall";
+import { MaterialWall, CategoryVisual } from "@/components/MaterialWall";
+import { isOtherProduct } from "@/lib/site";
+import { materials } from "@/lib/materials";
 
 export const revalidate = 300;
 
@@ -28,6 +30,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [d, cats, site, layout] = await Promise.all([getDict(locale), getCategories(locale), getSite(), getHomeLayout()]);
   const ticker = [...d.ticker, ...d.ticker];
   const faqVisible = layout.some((l) => l.id === "faq" && l.visible);
+  // Home grid: industrial categories only. Custom sourcing gets its own full-width card;
+  // "other" products (e.g. hookah charcoal) keep their pages but are linked from one line under the grid.
+  const gridCats = cats.filter((c) => c.slug !== "custom-sourcing" && !isOtherProduct(c.slug));
+  const customCat = cats.find((c) => c.slug === "custom-sourcing");
+  const otherCats = cats.filter((c) => isOtherProduct(c.slug));
+  // Every figure comes from content already on the site: grid categories, material pages, the four working
+  // languages listed in the facts (EN, AR, FR, ZH) and the market regions.
+  const statValues = [String(gridCats.length), String(materials.length), "4", String(d.markets.regions.length)];
 
   const sections: Record<HomeSectionId, React.ReactNode> = {
     answer: (
@@ -55,25 +65,40 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p>{d.categories.intro}</p>
         </div>
         <div className="cat-grid">
-          {cats.map((c) => {
-            const cover = CATEGORY_COVERS[c.slug];
-            return (
-              <Link key={c.slug} href={`/${locale}/products/${c.slug}`} className={cover ? "cat-card has-photo" : "cat-card"}>
-                {cover && (
-                  <span className="cat-photo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/media/${cover}`} alt="" loading="lazy" decoding="async" />
-                  </span>
-                )}
-                {c.code && <span className="cat-tab">{c.code}</span>}
-                <h3>{c.name}</h3>
-                <p>{c.short}</p>
-                <div className="cat-examples">{c.examples.join(" · ")}</div>
-                <span className="more">{d.categories.more} <b aria-hidden="true">→</b></span>
-              </Link>
-            );
-          })}
+          {gridCats.map((c) => (
+            <Link key={c.slug} href={`/${locale}/products/${c.slug}`} className="cat-card has-photo">
+              <CategoryVisual slug={c.slug} code={c.code} />
+              {c.code && <span className="cat-tab">{c.code}</span>}
+              <h3>{c.name}</h3>
+              <p>{c.short}</p>
+              <div className="cat-examples">{c.examples.join(" · ")}</div>
+              <span className="more">{d.categories.more} <b aria-hidden="true">→</b></span>
+            </Link>
+          ))}
         </div>
+        {customCat && (
+          <Link href={`/${locale}/products/${customCat.slug}`} className="cat-card has-photo cat-wide">
+            <CategoryVisual slug={customCat.slug} code={customCat.code} />
+            <div className="cat-wide-body">
+              {customCat.code && <span className="cat-tab">{customCat.code}</span>}
+              <h3>{customCat.name}</h3>
+              <p>{customCat.short}</p>
+              <div className="cat-examples">{customCat.examples.join(" · ")}</div>
+              <span className="more">{d.categories.more} <b aria-hidden="true">→</b></span>
+            </div>
+          </Link>
+        )}
+        {otherCats.length > 0 && (
+          <p className="other-products">
+            <span>{d.categories.other}:</span>{" "}
+            {otherCats.map((c, i) => (
+              <Fragment key={c.slug}>
+                {i > 0 && " · "}
+                <Link href={`/${locale}/products/${c.slug}`}>{c.name}</Link>
+              </Fragment>
+            ))}
+          </p>
+        )}
       </div>
     </section>
     ),
@@ -284,6 +309,45 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </div>
       </div>
+
+      <section className="trust" aria-labelledby="trust-title">
+        <div className="wrap">
+          <dl className="stats">
+            {d.trust.stats.map(([label, sub], i) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  <b dir="ltr">{statValues[i]}</b>
+                  <span>{sub}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flow-head">
+            <div className="section-label">{d.trust.label}</div>
+            <h2 className="flow-title" id="trust-title">{d.trust.title}</h2>
+          </div>
+          <ol className="flow">
+            {d.trust.steps.map((s, i) => (
+              <li key={s.t}>
+                <span className="flow-num" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="docs-line">
+            <span className="docs-label">{d.trust.docsLabel}</span>
+            <ul>
+              {d.trust.docs.map((x) => (
+                <li key={x} dir="ltr">{x}</li>
+              ))}
+            </ul>
+            <span className="docs-note">{d.trust.docsNote}</span>
+            <span className="docs-insp">{d.trust.inspection}</span>
+          </div>
+        </div>
+      </section>
 
       {layout.filter((l) => l.visible).map((l) => (
         <Fragment key={l.id}>{sections[l.id]}</Fragment>
