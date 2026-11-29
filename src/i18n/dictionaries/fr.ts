@@ -40,6 +40,7 @@ export const fr: Dict = {
     language: "Langue",
     skip: "Aller au contenu",
     more: "Plus",
+    quoteShort: "Devis",
   },
   hero: {
     eyebrow: "BUREAU DE SOURCING — FOSHAN, GUANGDONG",
@@ -70,6 +71,18 @@ export const fr: Dict = {
     languages: "Langues parlées",
     documents: "Documents sur demande",
     also: "Également disponible :",
+    label: "NOTRE MÉTHODE",
+    title: "De votre cahier des charges à votre port",
+    steps: [
+      { t: "Sourcing", d: "Nous recherchons et comparons des fabricants dans toute la Chine selon votre spécification et votre volume." },
+      { t: "Devis et échantillons", d: "Des devis comparables et des échantillons, avec les documents du fournisseur." },
+      { t: "Contrôle qualité avant expédition", d: "Marchandise vérifiée selon la spécification convenue avant le paiement du solde." },
+      { t: "Expédition export", d: "Expédiée jusqu'à votre port via nos partenaires logistiques." },
+    ],
+    docsLabel: "Documents",
+    docs: ["COA", "MSDS / FDS", "TDS"],
+    docsNote: "sur demande, lorsque le fournisseur les fournit",
+    inspection: "Inspection par un tiers (ex. SGS) possible, aux frais de l'acheteur",
   },
   ticker: [
     "Kaolin", "Feldspath", "PAC 1327-41-9", "Acide citrique 77-92-9", "LABSA", "SLES", "Dioxyde de titane 13463-67-7",

@@ -38,6 +38,7 @@ export const en = {
     language: "Language",
     skip: "Skip to content",
     more: "More",
+    quoteShort: "Get a quote",
   },
   hero: {
     eyebrow: "SOURCING OFFICE — FOSHAN, GUANGDONG",
@@ -68,6 +69,18 @@ export const en = {
     languages: "Languages spoken",
     documents: "Documents on request",
     also: "Also available:",
+    label: "HOW WE WORK",
+    title: "From your specification to your port",
+    steps: [
+      { t: "Sourcing", d: "We search and compare manufacturers across China for your spec and volume." },
+      { t: "Quotes & samples", d: "Comparable quotations and samples, with the supplier's documents." },
+      { t: "QC before shipment", d: "Goods checked against the agreed spec before the balance is due." },
+      { t: "Export shipping", d: "Shipped to your port through our logistics partners." },
+    ],
+    docsLabel: "Documents",
+    docs: ["COA", "MSDS / SDS", "TDS"],
+    docsNote: "on request, where the supplier provides them",
+    inspection: "Third-party inspection (e.g. SGS) available at the buyer's cost",
   },
   ticker: [
     "Kaolin", "Feldspar", "PAC 1327-41-9", "Citric acid 77-92-9", "LABSA", "SLES", "Titanium dioxide 13463-67-7",

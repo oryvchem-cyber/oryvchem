@@ -323,6 +323,34 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </div>
 
+      <section className="flow-band" aria-labelledby="flow-title">
+        <div className="wrap">
+          <div className="flow-head">
+            <div className="section-label">{d.trust.label}</div>
+            <h2 className="flow-title" id="flow-title">{d.trust.title}</h2>
+          </div>
+          <ol className="flow">
+            {d.trust.steps.map((s, i) => (
+              <li key={s.t}>
+                <span className="flow-num" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="docs-line">
+            <span className="docs-label">{d.trust.docsLabel}</span>
+            <ul>
+              {d.trust.docs.map((x) => (
+                <li key={x} dir="ltr">{x}</li>
+              ))}
+            </ul>
+            <span className="docs-note">{d.trust.docsNote}</span>
+            <span className="docs-insp">{d.trust.inspection}</span>
+          </div>
+        </div>
+      </section>
+
       {layout.filter((l) => l.visible).map((l) => (
         <Fragment key={l.id}>{sections[l.id]}</Fragment>
       ))}

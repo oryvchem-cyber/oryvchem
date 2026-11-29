@@ -25,6 +25,23 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
   ];
   const links = [...primary, ...secondary];
 
+  const langSwitch = (className: string) => (
+    <div className={className} role="group" aria-label={t.language}>
+      {locales.map((l) => (
+        <Link
+          key={l}
+          href={l === locale ? pathname : `/${l}${rest}`}
+          hrefLang={localeMeta[l].hreflang}
+          lang={l}
+          aria-current={l === locale ? "true" : undefined}
+          className={l === locale ? "on" : undefined}
+        >
+          {l === "en" ? "EN" : l === "ar" ? "ع" : "FR"}
+        </Link>
+      ))}
+    </div>
+  );
+
   return (
     <header className="nav">
       <a className="skip" href="#main">{t.skip}</a>
@@ -47,22 +64,13 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
           </details>
         </nav>
         <div className="nav-right">
-          <div className="lang" role="group" aria-label={t.language}>
-            {locales.map((l) => (
-              <Link
-                key={l}
-                href={l === locale ? pathname : `/${l}${rest}`}
-                hrefLang={localeMeta[l].hreflang}
-                lang={l}
-                aria-current={l === locale ? "true" : undefined}
-                className={l === locale ? "on" : undefined}
-              >
-                {l === "en" ? "EN" : l === "ar" ? "ع" : "FR"}
-              </Link>
-            ))}
-          </div>
+          {langSwitch("lang")}
           <a className="nav-phone" href={phoneHref} dir="ltr">☎ {phone}</a>
-          <Link className="nav-cta" href={`${home}#contact`}>{t.quote}</Link>
+          {/* Short label on phones so the quote button stays visible next to the menu. */}
+          <Link className="nav-cta" href={`${home}#contact`} aria-label={t.quote}>
+            <span className="cta-long" aria-hidden="true">{t.quote}</span>
+            <span className="cta-short" aria-hidden="true">{t.quoteShort}</span>
+          </Link>
           <details className="burger">
             <summary aria-label={t.menu}><span /><span /><span /></summary>
             <div className="burger-panel">
@@ -71,6 +79,7 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
               ))}
               <Link href={`${home}#contact`}>{t.contact}</Link>
               <a href={phoneHref} dir="ltr">☎ {phone}</a>
+              {langSwitch("lang burger-lang")}
             </div>
           </details>
         </div>
