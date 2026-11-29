@@ -10,12 +10,10 @@ type Tile = { id: number; name: Record<Locale, string>; spec: string };
 
 const TILES: Tile[] = [
   { id: 15, name: { en: "Kaolin", fr: "Kaolin", ar: "الكاولين" }, spec: "Al₂O₃ 30–37%" },
-  { id: 34, name: { en: "Iron oxide pigments", fr: "Oxydes de fer", ar: "أكاسيد الحديد" }, spec: "Fe₂O₃ ≥ 95%" },
   { id: 24, name: { en: "Activated carbon", fr: "Charbon actif", ar: "الكربون المنشّط" }, spec: "I₂ 800–1100 mg/g" },
   { id: 21, name: { en: "Ceramic pigments", fr: "Pigments céramiques", ar: "أصباغ السيراميك" }, spec: "≤ 1250 °C" },
   { id: 29, name: { en: "Titanium dioxide", fr: "Dioxyde de titane", ar: "ثاني أكسيد التيتانيوم" }, spec: "TiO₂ ≥ 94%" },
   { id: 25, name: { en: "Ion exchange resin", fr: "Résine échangeuse d'ions", ar: "راتنج التبادل الأيوني" }, spec: "0.3–1.2 mm" },
-  { id: 2, name: { en: "Coconut charcoal", fr: "Charbon de coco", ar: "فحم جوز الهند" }, spec: "Ash ≤ 2.5%" },
   { id: 22, name: { en: "Aluminium sulfate", fr: "Sulfate d'aluminium", ar: "كبريتات الألومنيوم" }, spec: "Al₂O₃ ≥ 15.6%" },
   { id: 31, name: { en: "Talc", fr: "Talc", ar: "التلك" }, spec: "800–5000 mesh" },
   { id: 23, name: { en: "Ferric chloride", fr: "Chlorure ferrique", ar: "كلوريد الحديديك" }, spec: "FeCl₃ ≥ 96%" },
@@ -58,7 +56,7 @@ export const CATEGORY_COVERS: Record<string, number> = {
   "water-treatment": 24,
   "surfactants-detergents": 28,
   "plastics-rubber": 30,
-  "paints-coatings": 34,
+  "paints-coatings": 29,
   "textile-auxiliaries": 14,
   "hookah-charcoal": 2,
 };

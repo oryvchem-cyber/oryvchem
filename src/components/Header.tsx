@@ -10,16 +10,20 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
   // Articles have their own slug in each language, so the switcher sends them to the Insights list instead of a 404.
   const rest = pathname.replace(/^\/(en|ar|fr)/, "").replace(/^\/insights\/.+$/, "/insights");
   const home = `/${locale}`;
-  const links: [string, string][] = [
+  // Few top-level links keep the bar calm and the quote button always visible; the rest sit under "More".
+  const primary: [string, string][] = [
     [`${home}#categories`, t.categories],
-    [`${home}#capability`, t.capability],
     [`${home}#process`, t.process],
     [`${home}#markets`, t.markets],
-    [`${home}#compliance`, t.compliance],
     [`${home}/insights`, t.insights],
+  ];
+  const secondary: [string, string][] = [
+    [`${home}#capability`, t.capability],
+    [`${home}#compliance`, t.compliance],
     [`${home}#faq`, t.faq],
     ...pages.map((p): [string, string] => [`${home}/${encodeURIComponent(p.slug)}`, p.title]),
   ];
+  const links = [...primary, ...secondary];
 
   return (
     <header className="nav">
@@ -30,9 +34,17 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
           Oryvchem
         </Link>
         <nav className="links" aria-label="Primary">
-          {links.map(([href, label]) => (
+          {primary.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
+          <details className="more-menu">
+            <summary>{t.more}</summary>
+            <div className="more-panel">
+              {secondary.map(([href, label]) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+            </div>
+          </details>
         </nav>
         <div className="nav-right">
           <div className="lang" role="group" aria-label={t.language}>

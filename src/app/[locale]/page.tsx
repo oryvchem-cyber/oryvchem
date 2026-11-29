@@ -12,6 +12,10 @@ import { JsonLd } from "@/lib/jsonld";
 import { homeSchema } from "@/lib/schema";
 import { InquiryForm } from "@/components/InquiryForm";
 import { MaterialWall, CATEGORY_COVERS } from "@/components/MaterialWall";
+import { materials } from "@/lib/materials";
+
+/** Consumer-goods lines that stay online but are kept off the industrial home grid. */
+const OFF_GRID = new Set(["hookah-charcoal"]);
 
 export const revalidate = 300;
 
@@ -28,6 +32,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [d, cats, site, layout] = await Promise.all([getDict(locale), getCategories(locale), getSite(), getHomeLayout()]);
   const ticker = [...d.ticker, ...d.ticker];
   const faqVisible = layout.some((l) => l.id === "faq" && l.visible);
+  const gridCats = cats.filter((c) => !OFF_GRID.has(c.slug));
+  const extraCats = cats.filter((c) => OFF_GRID.has(c.slug));
+  const trust: [string, string][] = [
+    [`${materials.length}+`, d.trust.products],
+    [String(gridCats.length), d.trust.categories],
+    ["4", d.trust.languages],
+    ["COA · SDS · TDS", d.trust.documents],
+  ];
 
   const sections: Record<HomeSectionId, React.ReactNode> = {
     answer: (
@@ -55,14 +67,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p>{d.categories.intro}</p>
         </div>
         <div className="cat-grid">
-          {cats.map((c) => {
+          {gridCats.map((c) => {
             const cover = CATEGORY_COVERS[c.slug];
             return (
-              <Link key={c.slug} href={`/${locale}/products/${c.slug}`} className={cover ? "cat-card has-photo" : "cat-card"}>
-                {cover && (
+              <Link key={c.slug} href={`/${locale}/products/${c.slug}`} className="cat-card has-photo">
+                {cover ? (
                   <span className="cat-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/media/${cover}`} alt="" loading="lazy" decoding="async" />
+                  </span>
+                ) : (
+                  <span className="cat-photo cat-photo-blank" aria-hidden="true">
+                    <span className="cat-glyph">+</span>
                   </span>
                 )}
                 {c.code && <span className="cat-tab">{c.code}</span>}
@@ -74,6 +90,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             );
           })}
         </div>
+        {extraCats.length > 0 && (
+          <p className="cat-also">
+            {d.trust.also}{" "}
+            {extraCats.map((c, i) => (
+              <Fragment key={c.slug}>
+                {i > 0 && " · "}
+                <Link href={`/${locale}/products/${c.slug}`}>{c.name}</Link>
+              </Fragment>
+            ))}
+          </p>
+        )}
       </div>
     </section>
     ),
@@ -276,6 +303,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+
+      <div className="trust">
+        <ul className="wrap trust-row">
+          {trust.map(([v, label]) => (
+            <li key={label}>
+              <b dir="ltr">{v}</b>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track" dir="ltr">

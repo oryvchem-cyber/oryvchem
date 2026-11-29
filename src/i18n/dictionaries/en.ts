@@ -37,6 +37,7 @@ export const en = {
     menu: "Menu",
     language: "Language",
     skip: "Skip to content",
+    more: "More",
   },
   hero: {
     eyebrow: "SOURCING OFFICE — FOSHAN, GUANGDONG",
@@ -60,6 +61,13 @@ export const en = {
       stamp: "Documents requested from the supplier",
       sample: "Sample document, shown for illustration.",
     },
+  },
+  trust: {
+    products: "Product pages with specs",
+    categories: "Product categories",
+    languages: "Languages spoken",
+    documents: "Documents on request",
+    also: "Also available:",
   },
   ticker: [
     "Kaolin", "Feldspar", "PAC 1327-41-9", "Citric acid 77-92-9", "LABSA", "SLES", "Titanium dioxide 13463-67-7",

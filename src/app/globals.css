@@ -616,3 +616,50 @@ footer a:hover { color: #fff; }
 .mat-grid a { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-hi); text-decoration: none; color: inherit; }
 .mat-grid a:hover, .mat-grid a:focus-visible { border-color: var(--teal-deep); }
 .mat-grid .cat-tab { margin: 0; }
+
+/* =====================================================================
+   Professional polish (Nov 2026): calmer header, trust strip, even grid
+   ===================================================================== */
+
+/* header: 4 primary links + "More" dropdown so the quote button never clips */
+nav.links { align-items: center; }
+.more-menu { position: relative; }
+.more-menu summary { list-style: none; cursor: pointer; color: var(--on-dark-muted); padding: 8px 11px; border-radius: 6px; display: flex; align-items: center; gap: 6px; transition: color 0.15s, background 0.15s; }
+.more-menu summary::-webkit-details-marker { display: none; }
+.more-menu summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.more-menu summary:hover, .more-menu[open] summary { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.more-panel { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 200px; display: flex; flex-direction: column; padding: 6px; background: var(--paper-hi); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.5); z-index: 60; }
+nav.links .more-panel a { color: var(--ink); padding: 10px 12px; border-radius: 6px; white-space: nowrap; }
+nav.links .more-panel a:hover { background: var(--paper-alt); color: var(--ink); }
+.nav-right { flex-shrink: 0; }
+
+/* hero: text is readable on first paint, the entrance is short */
+.hero-copy > * { animation-duration: 0.45s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.04s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.08s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.12s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.16s; }
+.hero-visual { animation-duration: 0.8s; animation-delay: 0.1s; }
+
+/* trust strip under the hero */
+.trust { background: var(--harbor-2); color: var(--on-dark); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.trust-row { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trust-row li { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; border-inline-start: 1px solid rgba(255, 255, 255, 0.08); }
+.trust-row li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.trust-row b { font-family: var(--head); font-stretch: 112%; font-size: 1.55rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.trust-row li:last-child b { font-size: 1.15rem; padding-top: 6px; }
+.trust-row span { font-size: 0.86rem; color: var(--on-dark-muted); }
+[dir="rtl"] .trust-row b { text-align: right; }
+@media (max-width: 900px) {
+  .trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-row li { padding: 16px 0; border-inline-start: 0; }
+  .trust-row li:nth-child(even) { padding-inline-start: 20px; border-inline-start: 1px solid rgba(255, 255, 255, 0.08); }
+}
+
+/* category grid: every card has the same visual header */
+.cat-photo-blank { display: grid !important; place-items: center; background: linear-gradient(135deg, var(--harbor), var(--harbor-2)) !important; }
+.cat-glyph { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--teal-glow); color: var(--teal-glow); font-size: 2rem; font-weight: 300; line-height: 1; }
+.cat-grid .cat-card.has-photo { display: flex; flex-direction: column; }
+.cat-grid .cat-card.has-photo .more { margin-top: auto; }
+.cat-also { margin: 22px 0 0; font-size: 0.92rem; color: var(--muted); }
+.cat-also a { color: var(--teal-deep); font-weight: 600; }

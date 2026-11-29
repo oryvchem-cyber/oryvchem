@@ -39,6 +39,7 @@ export const fr: Dict = {
     menu: "Menu",
     language: "Langue",
     skip: "Aller au contenu",
+    more: "Plus",
   },
   hero: {
     eyebrow: "BUREAU DE SOURCING — FOSHAN, GUANGDONG",
@@ -62,6 +63,13 @@ export const fr: Dict = {
       stamp: "Documents demandés au fournisseur",
       sample: "Document type, présenté à titre d'illustration.",
     },
+  },
+  trust: {
+    products: "Fiches produits avec spécifications",
+    categories: "Catégories de produits",
+    languages: "Langues parlées",
+    documents: "Documents sur demande",
+    also: "Également disponible :",
   },
   ticker: [
     "Kaolin", "Feldspath", "PAC 1327-41-9", "Acide citrique 77-92-9", "LABSA", "SLES", "Dioxyde de titane 13463-67-7",
