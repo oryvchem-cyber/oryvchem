@@ -21,7 +21,6 @@ export function Footer({ locale, d, cats, site }: { locale: Locale; d: Dict; cat
             {cats.map((c) => (
               <li key={c.slug}><Link href={`/${locale}/products/${c.slug}`}>{c.name}</Link></li>
             ))}
-            <li><Link href={`/${locale}/insights`}>{d.nav.insights}</Link></li>
             <FooterPageLinks locale={locale} />
           </ul>
         </nav>

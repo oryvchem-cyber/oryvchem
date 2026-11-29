@@ -9,6 +9,7 @@ import { JsonLd } from "@/lib/jsonld";
 import { insightsIndexSchema } from "@/lib/schema";
 
 export const revalidate = 300;
+const INSIGHTS_OFF = true;
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function Insights({ params }: P) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  // Insights section is switched off: the page answers 404 and is linked from nowhere.
+  if (!isLocale(locale) || INSIGHTS_OFF) notFound();
   const d = await getDict(locale);
   const posts = await listPublished(locale);
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });

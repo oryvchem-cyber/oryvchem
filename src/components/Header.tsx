@@ -15,7 +15,6 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
     [`${home}#categories`, t.categories],
     [`${home}#process`, t.process],
     [`${home}#markets`, t.markets],
-    [`${home}/insights`, t.insights],
   ];
   const secondary: [string, string][] = [
     [`${home}#capability`, t.capability],
