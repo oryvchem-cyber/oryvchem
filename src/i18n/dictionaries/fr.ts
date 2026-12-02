@@ -392,7 +392,7 @@ export const fr: Dict = {
       intro:
         "Avec notre partenaire ingénierie, nous accompagnons les entreprises dans l'optimisation de leurs processus, la structuration de leurs projets et l'amélioration de leur performance industrielle, en combinant ingénierie industrielle et mécanique, qualité et QHSE, management de projets et supply chain.",
       partnerLabel: "Dirigé par",
-      partner: "PARTNER_NAME",
+      partner: "Lamiae Yassine",
       partnerRole: "Partenaire ingénierie et conseil d'Oryvchem",
       items: [
         { t: "Ingénierie et études techniques", d: "Études techniques et de faisabilité, ingénierie mécanique, analyse et sélection des équipements, cahiers des charges et spécifications, analyse des offres fournisseurs et suivi des projets industriels." },

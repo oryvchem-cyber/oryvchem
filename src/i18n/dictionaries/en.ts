@@ -390,7 +390,7 @@ export const en = {
       intro:
         "Together with our engineering partner, we help companies improve their processes, structure their projects and raise their industrial performance, combining industrial and mechanical engineering, quality and QHSE, project management and supply chain.",
       partnerLabel: "Led by",
-      partner: "PARTNER_NAME",
+      partner: "Lamiae Yassine",
       partnerRole: "Engineering & consulting partner of Oryvchem",
       items: [
         { t: "Engineering & technical studies", d: "Technical and feasibility studies, mechanical engineering, equipment analysis and selection, specifications and tender documents, analysis of supplier offers and follow-up of industrial projects." },
