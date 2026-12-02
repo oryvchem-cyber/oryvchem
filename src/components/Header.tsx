@@ -13,6 +13,7 @@ export function Header({ locale, t, phone, phoneHref, pages = [] }: { locale: Lo
   // Few top-level links keep the bar calm and the quote button always visible; the rest sit under "More".
   const primary: [string, string][] = [
     [`${home}#categories`, t.categories],
+    [`${home}/services`, t.services],
     [`${home}#process`, t.process],
     [`${home}#markets`, t.markets],
   ];

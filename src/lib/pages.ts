@@ -23,7 +23,7 @@ export type PageRef = { locale: string; slug: string; updated_at: Date | string 
 
 /** Slugs that already mean something at /{locale}/{slug} or at the site root. */
 export const RESERVED_SLUGS = new Set([
-  "en", "ar", "fr", "products", "insights", "admin", "api", "og", "llms", "llms-full", "llms.txt", "sitemap", "sitemap.xml",
+  "en", "ar", "fr", "products", "services", "insights", "admin", "api", "og", "llms", "llms-full", "llms.txt", "sitemap", "sitemap.xml",
   "robots", "robots.txt", "manifest", "manifest.webmanifest", "media", "_next", "icon", "favicon.ico",
 ]);
 

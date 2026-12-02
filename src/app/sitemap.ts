@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cats = await getCategorySlugs();
   const paths = [
     "",
+    "/services",
     ...cats.map((s) => `/products/${s}`),
     ...materials.filter((m) => cats.includes(m.category)).map((m) => `/products/${m.category}/${m.slug}`),
   ];

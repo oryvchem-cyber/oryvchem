@@ -39,6 +39,7 @@ export const en = {
     skip: "Skip to content",
     more: "More",
     quoteShort: "Get a quote",
+    services: "Services",
   },
   hero: {
     eyebrow: "SOURCING OFFICE — FOSHAN, GUANGDONG",
@@ -362,6 +363,65 @@ export const en = {
     updated: "Updated",
     ctaTitle: "Sourcing something from China?",
     ctaText: "Send us the spec, and we'll tell you what we can source.",
+  },
+  services: {
+    metaTitle: "Factory Audit, QC Inspection in China & Engineering Consulting | Oryvchem",
+    metaDesc:
+      "Factory audits, quality control and pre-shipment inspection anywhere in China, plus engineering, quality (QHSE/ISO) and project consulting in Morocco and internationally.",
+    label: "OUR SERVICES",
+    title: "Quality control in China and engineering support for your projects",
+    lede:
+      "Besides sourcing, Oryvchem offers two service lines: on-site quality control at factories anywhere in China, and engineering and consulting support with our partner, in Morocco and internationally.",
+    qc: {
+      label: "QUALITY CONTROL IN CHINA",
+      title: "We go to the factory and check the goods ourselves",
+      intro:
+        "Our team travels to factories anywhere in China. We do not rely only on photos sent by the supplier: we see the production and the materials in person and report back to you.",
+      items: [
+        { t: "Factory audit", d: "We visit the factory in person and check the production lines, equipment, storage of raw materials and finished goods, and the company's licences. You receive a written report with photos." },
+        { t: "Quality control during production", d: "We check samples and materials by hand against your agreed specification while production is running, so problems are found before the goods are finished." },
+        { t: "Pre-shipment inspection & loading", d: "Before shipment we check quantity, packaging, labels and markings, take samples where needed and supervise container loading. You receive a report with photos and video." },
+      ],
+      area: "Coverage: factories all over China",
+    },
+    consult: {
+      label: "ENGINEERING & CONSULTING",
+      title: "Engineering, quality and project support",
+      intro:
+        "Together with our engineering partner, we help companies improve their processes, structure their projects and raise their industrial performance, combining industrial and mechanical engineering, quality and QHSE, project management and supply chain.",
+      partnerLabel: "Led by",
+      partner: "PARTNER_NAME",
+      partnerRole: "Engineering & consulting partner of Oryvchem",
+      items: [
+        { t: "Engineering & technical studies", d: "Technical and feasibility studies, mechanical engineering, equipment analysis and selection, specifications and tender documents, analysis of supplier offers and follow-up of industrial projects." },
+        { t: "Quality & QHSE", d: "Audits, ISO management systems, regulatory compliance, risk analysis and continuous improvement." },
+        { t: "Laboratory quality & accreditation", d: "Support for ISO/IEC 17025, laboratory quality, metrology and preparation for accreditation." },
+        { t: "Industrial maintenance & reliability", d: "Maintenance optimisation, failure analysis, reliability and performance of industrial equipment." },
+        { t: "Project management & PMO", d: "Project steering, planning, coordination, risk management, budget follow-up and reporting." },
+        { t: "Supply chain & logistics", d: "Optimisation of flows, procurement, transport, storage and logistics performance." },
+        { t: "Professional training", d: "Training, skills transfer and support for your teams." },
+      ],
+    },
+    approach: {
+      label: "HOW A MISSION WORKS",
+      title: "From your needs to a concrete action plan",
+      steps: [
+        { t: "Needs analysis", d: "We listen to your objectives and constraints." },
+        { t: "Diagnosis", d: "We assess the current situation: site, process, documents or goods." },
+        { t: "Recommendations", d: "Concrete recommendations and a structured action plan." },
+        { t: "Support", d: "We follow up until the objectives are reached." },
+      ],
+      formats: "One-off missions, remote services, outsourced operational support, or medium- and long-term engagements, in China, Morocco and internationally.",
+    },
+    faq: [
+      { q: "Where can Oryvchem inspect factories?", a: "Anywhere in China. Our team visits the factory in person to audit it, check production and inspect the goods before shipment." },
+      { q: "What do I receive after an inspection?", a: "A written report with photos and, for pre-shipment inspections, video of the goods, packaging and loading." },
+      { q: "Where does the engineering and consulting team work?", a: "In Morocco and internationally, on site or remotely, for one-off missions or longer engagements." },
+    ],
+    faqTitle: "Questions about our services",
+    ctaTitle: "Need an inspection or a consultant?",
+    ctaText: "Tell us the factory, the product or the project, and we'll reply with the next steps.",
+    formProduct: "Services: inspection / consulting",
   },
   notFound: { title: "Page not found", text: "That page doesn't exist.", back: "Back to home" },
   footer: {

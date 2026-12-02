@@ -41,6 +41,7 @@ export const fr: Dict = {
     skip: "Aller au contenu",
     more: "Plus",
     quoteShort: "Devis",
+    services: "Services",
   },
   hero: {
     eyebrow: "BUREAU DE SOURCING — FOSHAN, GUANGDONG",
@@ -364,6 +365,65 @@ export const fr: Dict = {
     updated: "Mis à jour le",
     ctaTitle: "Un produit à sourcer en Chine ?",
     ctaText: "Envoyez-nous la spécification, et nous vous dirons ce que nous pouvons sourcer.",
+  },
+  services: {
+    metaTitle: "Audit d'usine, contrôle qualité en Chine et conseil en ingénierie | Oryvchem",
+    metaDesc:
+      "Audits d'usine, contrôle qualité et inspection avant expédition partout en Chine, ainsi que conseil en ingénierie, qualité (QHSE/ISO) et gestion de projets au Maroc et à l'international.",
+    label: "NOS SERVICES",
+    title: "Contrôle qualité en Chine et accompagnement technique de vos projets",
+    lede:
+      "En plus du sourcing, Oryvchem propose deux lignes de services : le contrôle qualité sur site dans les usines partout en Chine, et l'ingénierie et le conseil avec notre partenaire, au Maroc et à l'international.",
+    qc: {
+      label: "CONTRÔLE QUALITÉ EN CHINE",
+      title: "Nous allons à l'usine et vérifions la marchandise nous-mêmes",
+      intro:
+        "Notre équipe se déplace dans les usines partout en Chine. Nous ne nous fions pas seulement aux photos du fournisseur : nous voyons la production et les matières sur place et vous faisons un compte rendu.",
+      items: [
+        { t: "Audit d'usine", d: "Nous visitons l'usine en personne et vérifions les lignes de production, les équipements, le stockage des matières premières et des produits finis, ainsi que les licences de l'entreprise. Vous recevez un rapport écrit avec photos." },
+        { t: "Contrôle qualité en cours de production", d: "Nous vérifions à la main les échantillons et les matières par rapport à la spécification convenue pendant la production, pour détecter les problèmes avant la fin de la fabrication." },
+        { t: "Inspection avant expédition et chargement", d: "Avant l'expédition, nous vérifions les quantités, l'emballage, les étiquettes et marquages, prélevons des échantillons si nécessaire et supervisons le chargement du conteneur. Vous recevez un rapport avec photos et vidéo." },
+      ],
+      area: "Zone couverte : usines dans toute la Chine",
+    },
+    consult: {
+      label: "INGÉNIERIE ET CONSEIL",
+      title: "Ingénierie, qualité et pilotage de projets",
+      intro:
+        "Avec notre partenaire ingénierie, nous accompagnons les entreprises dans l'optimisation de leurs processus, la structuration de leurs projets et l'amélioration de leur performance industrielle, en combinant ingénierie industrielle et mécanique, qualité et QHSE, management de projets et supply chain.",
+      partnerLabel: "Dirigé par",
+      partner: "PARTNER_NAME",
+      partnerRole: "Partenaire ingénierie et conseil d'Oryvchem",
+      items: [
+        { t: "Ingénierie et études techniques", d: "Études techniques et de faisabilité, ingénierie mécanique, analyse et sélection des équipements, cahiers des charges et spécifications, analyse des offres fournisseurs et suivi des projets industriels." },
+        { t: "Qualité et QHSE", d: "Audits, systèmes de management ISO, conformité réglementaire, analyse des risques et amélioration continue." },
+        { t: "Qualité laboratoire et accréditation", d: "Accompagnement ISO/IEC 17025, qualité laboratoire, métrologie et préparation aux accréditations." },
+        { t: "Maintenance industrielle et fiabilité", d: "Optimisation de la maintenance, analyse des défaillances, fiabilité et performance des équipements industriels." },
+        { t: "Management de projets et PMO", d: "Pilotage de projets, planification, coordination, gestion des risques, suivi budgétaire et reporting." },
+        { t: "Supply chain et logistique", d: "Optimisation des flux, approvisionnements, transport, stockage et performance logistique." },
+        { t: "Formation professionnelle", d: "Formation, transfert de compétences et accompagnement des équipes." },
+      ],
+    },
+    approach: {
+      label: "DÉROULEMENT D'UNE MISSION",
+      title: "De vos besoins à un plan d'action concret",
+      steps: [
+        { t: "Analyse des besoins", d: "Nous écoutons vos objectifs et vos contraintes." },
+        { t: "Diagnostic", d: "Nous évaluons l'existant : site, processus, documents ou marchandise." },
+        { t: "Recommandations", d: "Des recommandations concrètes et un plan d'action structuré." },
+        { t: "Accompagnement", d: "Nous suivons la mise en œuvre jusqu'à l'atteinte des objectifs." },
+      ],
+      formats: "Missions ponctuelles, prestations à distance, assistance opérationnelle externalisée ou accompagnements à moyen et long terme, en Chine, au Maroc et à l'international.",
+    },
+    faq: [
+      { q: "Où Oryvchem peut-elle inspecter des usines ?", a: "Partout en Chine. Notre équipe se rend à l'usine en personne pour l'auditer, contrôler la production et inspecter la marchandise avant expédition." },
+      { q: "Que reçoit-on après une inspection ?", a: "Un rapport écrit avec photos et, pour les inspections avant expédition, des vidéos de la marchandise, de l'emballage et du chargement." },
+      { q: "Où intervient l'équipe ingénierie et conseil ?", a: "Au Maroc et à l'international, sur site ou à distance, pour des missions ponctuelles ou des accompagnements plus longs." },
+    ],
+    faqTitle: "Questions sur nos services",
+    ctaTitle: "Besoin d'une inspection ou d'un consultant ?",
+    ctaText: "Indiquez-nous l'usine, le produit ou le projet, et nous vous répondrons avec les prochaines étapes.",
+    formProduct: "Services : inspection / conseil",
   },
   notFound: { title: "Page introuvable", text: "Cette page n'existe pas.", back: "Retour à l'accueil" },
   footer: {

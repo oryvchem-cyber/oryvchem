@@ -246,3 +246,29 @@ export function articleSchema(
     ]),
   ];
 }
+
+export function servicesPageSchema(locale: Locale, d: Dict) {
+  const pageUrl = url(locale, "/services");
+  const s = d.services;
+  const service = (name: string, description: string, areaServed: string | string[], i: number) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}#service-${i}`,
+    name,
+    description,
+    serviceType: name,
+    provider: { "@id": orgId },
+    areaServed,
+    inLanguage: locale,
+    url: pageUrl,
+  });
+  return [
+    ...s.qc.items.map((it, i) => service(it.t, it.d, "CN", i + 1)),
+    ...s.consult.items.map((it, i) => service(it.t, it.d, ["MA", "Worldwide"], s.qc.items.length + i + 1)),
+    breadcrumbSchema([
+      [d.product.home, url(locale)],
+      [d.nav.services, pageUrl],
+    ]),
+    faqSchema(s.faq),
+  ];
+}
