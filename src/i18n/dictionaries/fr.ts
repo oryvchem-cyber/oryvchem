@@ -178,6 +178,17 @@ export const fr: Dict = {
           { q: "Gérez-vous les exigences sur les substances restreintes ?", a: "Nous pouvons demander des rapports d'essai selon la liste de substances restreintes exigée par vos clients avant que vous ne commandiez." },
         ],
       ),
+      "plant-growth-regulators": cat(
+        "Régulateurs de croissance des plantes",
+        "Auxines, cytokinines et gibbérellines pour l'agriculture, l'horticulture et la culture in vitro.",
+        ["GA3 (acide gibbérellique)", "AIB (IBA)", "ANA (NAA)", "AIA (IAA)", "6-BA (BAP)", "Kinétine", "Trans-zéatine"],
+        "Les agriculteurs, les formulateurs et les laboratoires de culture in vitro ont besoin de régulateurs de croissance d'une pureté constante. Nous sourçons des auxines (AIA, AIB, ANA), des cytokinines (6-BA, kinétine, trans-zéatine) et de l'acide gibbérellique (GA3) auprès de fabricants chinois, en qualité technique et qualité culture de tissus, des petites quantités de laboratoire aux commandes en vrac, et demandons le COA et la FDS du fournisseur pour chaque produit.",
+        ["Culture de tissus et micropropagation", "Formulations d'enracinement, de nouaison et de croissance", "Horticulture, pépinières et traitement des semences"],
+        [
+          { q: "Quels régulateurs de croissance Oryvchem peut-elle sourcer ?", a: "Des auxines comme l'AIA, l'AIB et l'ANA, des cytokinines comme la 6-BA, la kinétine et la trans-zéatine, et l'acide gibbérellique (GA3). D'autres régulateurs de croissance peuvent être sourcés sur demande." },
+          { q: "Pouvez-vous fournir la qualité culture de tissus et de petites quantités ?", a: "Oui. Indiquez-nous la pureté souhaitée (par exemple 98 % ou 99 %) et la quantité par produit, du gramme au kilogramme. La pureté est confirmée par le COA du fournisseur avant l'expédition, et des échantillons peuvent être organisés." },
+        ],
+      ),
       "custom-sourcing": cat(
         "Sourcing sur mesure — tout produit ou produit chimique",
         "Pas dans cette liste ? Envoyez une fiche technique, un échantillon ou même une photo. Nous cherchons des usines adaptées, demandons des devis et coordonnons les échantillons.",
@@ -195,7 +206,7 @@ export const fr: Dict = {
     label: "CAPACITÉ DE SOURCING",
     title: "Pas limité aux catégories ci-dessus",
     intro:
-      "Ces sept catégories sont simplement celles où nous achetons le plus souvent. Notre réseau va bien au-delà de la chimie — si une usine chinoise le produit, nous pouvons le trouver pour vous.",
+      "Ces huit catégories sont simplement celles où nous achetons le plus souvent. Notre réseau va bien au-delà de la chimie — si une usine chinoise le produit, nous pouvons le trouver pour vous.",
     items: [
       { t: "Tout produit chimique, toute qualité", d: "Qualités industrielle, technique, alimentaire, cosmétique ou intermédiaire pharmaceutique — associées au bon fabricant, pas au plus proche." },
       { t: "Toute catégorie de produit", d: "Emballage, quincaillerie, pièces de machines, textiles, matériaux de construction, composants électroniques — avec la même recherche et comparaison de fournisseurs." },
@@ -260,7 +271,7 @@ export const fr: Dict = {
     items: [
       { q: "Qu'est-ce qu'Oryvchem ?", a: "Oryvchem est un agent de sourcing de produits chimiques et de matières premières basé à Foshan, Guangdong, Chine. Nous ne sommes pas fabricant : nous trouvons des fournisseurs chinois adaptés, demandons des devis, coordonnons échantillons et documents, et organisons l'expédition export avec des partenaires logistiques pour les acheteurs étrangers." },
       { q: "Où se trouve Oryvchem ?", a: "Notre bureau de sourcing est dans le district de Nanhai, à Foshan (Guangdong), au cœur de la ceinture industrielle chinoise de la céramique, du plastique, des revêtements et de l'électroménager." },
-      { q: "Quels produits chimiques sourcez-vous ?", a: "Matières premières céramiques, produits de traitement de l'eau (PAC, charbon actif, floculants), tensioactifs et intrants de détergents, additifs plastiques et caoutchouc, matières pour peintures et revêtements, auxiliaires textiles — et tout autre produit chimique sur demande." },
+      { q: "Quels produits chimiques sourcez-vous ?", a: "Matières premières céramiques, produits de traitement de l'eau (PAC, charbon actif, floculants), tensioactifs et intrants de détergents, additifs plastiques et caoutchouc, matières pour peintures et revêtements, auxiliaires textiles, régulateurs de croissance des plantes (GA3, AIB, ANA, 6-BA, kinétine) — et tout autre produit chimique sur demande." },
       { q: "Pouvez-vous sourcer des produits non chimiques ?", a: "Oui. Nous appliquons la même recherche et comparaison de fournisseurs aux emballages, à la quincaillerie, aux pièces de machines, aux textiles, aux matériaux de construction, aux composants électroniques et aux produits finis fabriqués en Chine." },
       { q: "Quels documents puis-je obtenir ?", a: "Nous demandons au fournisseur le certificat d'analyse (COA), la fiche de données de sécurité (FDS) et la fiche technique, ainsi que les documents d'export de votre envoi. Leur disponibilité dépend du produit et du fournisseur ; nous la confirmons avant votre commande." },
       { q: "Que se passe-t-il après ma demande ?", a: "Nous étudions chaque nouvelle demande et revenons vers vous avec les prochaines étapes : si nous pouvons sourcer le produit et quelles informations complémentaires il nous faut." },

@@ -18,6 +18,7 @@ export const categorySlugs = [
   "plastics-rubber",
   "paints-coatings",
   "textile-auxiliaries",
+  "plant-growth-regulators",
   "custom-sourcing",
 ] as const;
 export type CategorySlug = (typeof categorySlugs)[number];
@@ -29,6 +30,7 @@ export const categoryCodes: Record<CategorySlug, string> = {
   "plastics-rubber": "PLA",
   "paints-coatings": "PNT",
   "textile-auxiliaries": "TEX",
+  "plant-growth-regulators": "PGR",
   "custom-sourcing": "CST",
 };
 

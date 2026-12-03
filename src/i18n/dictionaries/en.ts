@@ -176,6 +176,17 @@ export const en = {
           { q: "Do you handle restricted-substance requirements?", a: "We can request test reports against the restricted-substance list your buyers require before you place an order." },
         ],
       ),
+      "plant-growth-regulators": cat(
+        "Plant growth regulators",
+        "Auxins, cytokinins and gibberellins for agriculture, horticulture and plant tissue culture.",
+        ["GA3 (gibberellic acid)", "IBA", "NAA", "IAA", "6-BA (6-BAP)", "Kinetin", "Trans-zeatin"],
+        "Growers, formulators and tissue-culture labs need plant growth regulators of consistent purity. We source auxins (IAA, IBA, NAA), cytokinins (6-BA, kinetin, trans-zeatin) and gibberellic acid (GA3) from Chinese manufacturers, in technical and tissue-culture grades, from small lab quantities to bulk orders, and request the supplier's COA and SDS for each product.",
+        ["Plant tissue culture and micropropagation", "Rooting, fruit set and crop growth formulations", "Horticulture, nurseries and seed treatment"],
+        [
+          { q: "Which plant growth regulators can Oryvchem source?", a: "Auxins such as IAA, IBA and NAA, cytokinins such as 6-BA, kinetin and trans-zeatin, and gibberellic acid (GA3). Other plant growth regulators can be sourced on request." },
+          { q: "Can you supply tissue-culture grade and small quantities?", a: "Yes. Tell us the purity you need (for example 98% or 99%) and the quantity per product, from grams to kilograms. Purity is confirmed by the supplier's COA before shipment, and samples can be arranged." },
+        ],
+      ),
       "custom-sourcing": cat(
         "Custom sourcing — any product or chemical",
         "Not on this list? Send a spec sheet, sample, or even a photo. We look for suitable factories, request quotations and coordinate samples.",
@@ -193,7 +204,7 @@ export const en = {
     label: "SOURCING CAPABILITY",
     title: "Not limited to the categories above",
     intro:
-      "The seven categories are simply where we source most often. Our network reaches far past chemicals — if a factory in China produces it, we can go find it for you.",
+      "The eight categories are simply where we source most often. Our network reaches far past chemicals — if a factory in China produces it, we can go find it for you.",
     items: [
       { t: "Any chemical, any grade", d: "Industrial, technical, food, cosmetic, or pharmaceutical-intermediate grades — matched to the correct manufacturer, not the nearest one." },
       { t: "Any product category", d: "Packaging, hardware, machinery parts, textiles, building materials, electronics components — with the same supplier search and comparison process." },
@@ -258,7 +269,7 @@ export const en = {
     items: [
       { q: "What is Oryvchem?", a: "Oryvchem is a chemical and raw-material sourcing agent in Foshan, Guangdong, China. We are not a manufacturer: we find suitable Chinese suppliers, request quotations, coordinate samples and documents, and arrange export shipping through logistics partners for overseas buyers." },
       { q: "Where is Oryvchem located?", a: "Our sourcing office is in Nanhai District, Foshan, Guangdong — in the heart of China's ceramics, plastics, coatings and home-appliance manufacturing belt." },
-      { q: "Which chemicals do you source?", a: "Ceramic raw materials, water-treatment chemicals (PAC, activated carbon, flocculants), surfactants and detergent inputs, plastics and rubber additives, paint and coating materials, textile auxiliaries — and any other chemical on request." },
+      { q: "Which chemicals do you source?", a: "Ceramic raw materials, water-treatment chemicals (PAC, activated carbon, flocculants), surfactants and detergent inputs, plastics and rubber additives, paint and coating materials, textile auxiliaries, plant growth regulators (GA3, IBA, NAA, 6-BA, kinetin) — and any other chemical on request." },
       { q: "Can you source products that are not chemicals?", a: "Yes. We use the same supplier search and comparison process for packaging, hardware, machinery parts, textiles, building materials, electronic components and finished goods made in China." },
       { q: "Which documents can I get?", a: "We request the Certificate of Analysis (COA), Safety Data Sheet (SDS) and technical data sheet (TDS) from the supplier, plus the export documents for your shipment. What is available depends on the product and supplier, and we confirm it before you order." },
       { q: "What happens after I send an inquiry?", a: "We review every new inquiry and reply with the next steps: whether we can source the product and what further information we need from you." },
