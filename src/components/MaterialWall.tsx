@@ -50,8 +50,10 @@ export function MaterialWall({ locale }: { locale: Locale }) {
   );
 }
 
-/** Cover photo per category slug (media library ids), used on the home category cards. */
-export const CATEGORY_COVERS: Record<string, number> = {
+/** Cover photo per category slug, used on the home category cards: a media library id, or a path under /public. */
+export const CATEGORY_COVERS: Record<string, number | string> = {
+  // Photo: Beth Macdonald on Unsplash (Unsplash License), https://unsplash.com/photos/ymm91YNUPZE
+  "plant-growth-regulators": "/covers/plant-growth-regulators.jpg",
   "ceramic-raw-materials": 15,
   "water-treatment": 24,
   "surfactants-detergents": 28,

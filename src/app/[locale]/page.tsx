@@ -74,7 +74,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {cover ? (
                   <span className="cat-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/media/${cover}`} alt="" loading="lazy" decoding="async" />
+                    <img src={typeof cover === "string" ? cover : `/media/${cover}`} alt="" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   <span className="cat-photo cat-photo-blank" aria-hidden="true">
