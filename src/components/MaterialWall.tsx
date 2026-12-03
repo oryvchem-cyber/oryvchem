@@ -59,6 +59,7 @@ export const CATEGORY_COVERS: Record<string, number | string> = {
   "surfactants-detergents": 28,
   "plastics-rubber": 30,
   "paints-coatings": 29,
-  "textile-auxiliaries": 14,
+  // Photo: Will Goodman on Unsplash (Unsplash License), https://unsplash.com/photos/x6pynsGOBdc
+  "textile-auxiliaries": "/covers/textile-auxiliaries.jpg",
   "hookah-charcoal": 2,
 };
