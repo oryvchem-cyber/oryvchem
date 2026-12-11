@@ -29,7 +29,7 @@ const arabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-export const viewport: Viewport = { themeColor: "#0A161D", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#050B16", colorScheme: "dark", width: "device-width", initialScale: 1 };
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -72,7 +72,15 @@ export default async function LocaleLayout({
             {banner.link && <a href={banner.link} {...(banner.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>→</a>}
           </div>
         )}
-        <Header locale={locale} t={d.nav} phone={site.phone} phoneHref={site.phoneHref} pages={pageLinks.filter((p) => p.show_in_nav)} />
+        <Header
+          locale={locale}
+          t={d.nav}
+          allLabel={d.catalog.browse}
+          phone={site.phone}
+          phoneHref={site.phoneHref}
+          cats={cats.map((c) => ({ slug: c.slug, name: c.name, code: c.code }))}
+          pages={pageLinks.filter((p) => p.show_in_nav)}
+        />
         <main id="main">{children}</main>
         <Footer locale={locale} d={d} cats={cats} site={site} />
         <WhatsAppButton label={d.contactInfo.whatsapp} href={site.whatsapp} />

@@ -4,6 +4,7 @@ import type { Dict } from "@/i18n/dictionaries";
 import type { Category } from "@/lib/categories";
 import { FooterPageLinks } from "./PageLinks";
 import { socialLinks, type SiteSettings } from "@/lib/settings";
+import { BrandMark, BrandWord } from "./chem/Brand";
 
 const SOCIAL_LABEL = { linkedin: "LinkedIn", facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube" } as const;
 
@@ -12,8 +13,9 @@ export function Footer({ locale, d, cats, site }: { locale: Locale; d: Dict; cat
     <footer>
       <div className="wrap footer-grid">
         <div>
-          <div className="brand"><span className="mark" />Oryvchem</div>
+          <div className="brand" aria-label="Oryvchem"><BrandMark /><BrandWord /></div>
           <p className="muted">{d.footer.tagline}</p>
+          <p className="foot-formula" aria-hidden="true">C₆H₆ · Al₂(SO₄)₃ · TiO₂ · SiO₂ · CaCO₃</p>
         </div>
         <nav aria-label={d.product.products}>
           <h3 className="foot-h">{d.product.products}</h3>
