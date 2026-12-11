@@ -324,9 +324,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="hero-photo"
-          src="/hero/lab-hero-v2.webp"
-          srcSet="/hero/lab-hero-v2-900.webp 900w, /hero/lab-hero-v2.webp 1535w"
-          sizes="100vw"
+          src="/hero/lab-hero-v3.svg"
           alt=""
           fetchPriority="high"
           decoding="async"

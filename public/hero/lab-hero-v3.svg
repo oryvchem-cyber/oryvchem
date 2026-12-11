@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -500 1900 1400" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .b { animation: rise 5s linear infinite; }
+    .b2 { animation-duration: 6.5s; animation-delay: -2s; }
+    .b3 { animation-duration: 4.2s; animation-delay: -3.1s; }
+    .b4 { animation-duration: 7s; animation-delay: -1.2s; }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-230px); opacity: 0; } }
+    .glow { animation: pulse 6s ease-in-out infinite alternate; }
+    @keyframes pulse { from { opacity: 0.75; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .b, .glow { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#040a16"/>
+      <stop offset="0.6" stop-color="#06162c"/>
+      <stop offset="1" stop-color="#030812"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.66" cy="0.72" r="0.4">
+      <stop offset="0" stop-color="#1ec8e6" stop-opacity="0.32"/>
+      <stop offset="0.45" stop-color="#0d6b8c" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#040a16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2238"/>
+      <stop offset="1" stop-color="#030812"/>
+    </linearGradient>
+    <linearGradient id="benchLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#7ee8fa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cdf6ff" stop-opacity="0.16"/>
+      <stop offset="0.25" stop-color="#cdf6ff" stop-opacity="0.04"/>
+      <stop offset="0.7" stop-color="#cdf6ff" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#cdf6ff" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="liqCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fe0f5" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#0fa3c4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#065a7a" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa8ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#173f8a" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd26e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a8640f" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="reflMask" maskUnits="userSpaceOnUse" x="-300" y="805" width="1900" height="95">
+      <rect x="-300" y="805" width="1900" height="95" fill="url(#fadeDown)"/>
+    </mask>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="liqGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+
+    <path id="flaskPath" d="M-35,0 L-35,170 C-35,190 -40,200 -50,215 L-180,510 Q-197,552 -152,556 L152,556 Q197,552 180,510 L50,215 C40,200 35,190 35,170 L35,0 Z"/>
+    <clipPath id="flaskClip" clipPathUnits="userSpaceOnUse"><use href="#flaskPath"/></clipPath>
+
+    <!-- glass shell drawn on top of the liquid -->
+    <g id="shell">
+      <use href="#flaskPath" fill="url(#glass)"/>
+      <use href="#flaskPath" fill="none" stroke="#bfefff" stroke-opacity="0.6" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- inner wall line for glass thickness -->
+      <path d="M-28,4 L-28,170 C-28,192 -33,204 -43,219 L-171,509 Q-185,544 -150,548 L150,548 Q185,544 171,509 L43,219 C33,204 28,192 28,170 L28,4" fill="none" stroke="#e6fbff" stroke-opacity="0.16" stroke-width="1.4"/>
+      <!-- rim -->
+      <rect x="-44" y="-12" width="88" height="16" rx="6" fill="#0b1f33" fill-opacity="0.6" stroke="#d8f7ff" stroke-opacity="0.75" stroke-width="2.2"/>
+      <rect x="-36" y="-8" width="40" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+      <!-- highlights -->
+      <path d="M-22,14 L-22,166" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+      <path d="M-22,14 L-22,166" stroke="#fff" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-58,236 L-160,470" stroke="#fff" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-46,244 L-136,452" stroke="#fff" stroke-opacity="0.18" stroke-width="12" stroke-linecap="round"/>
+      <path d="M62,250 L150,450" stroke="#fff" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+      <!-- thick base -->
+      <path d="M-160,540 Q0,528 160,540" fill="none" stroke="#e6fbff" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M-140,550 L140,550" stroke="#fff" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect x="-300" y="-500" width="1900" height="1400" fill="url(#bg)"/>
+  <rect x="-300" y="-500" width="1900" height="1400" fill="url(#halo)"/>
+
+  <!-- faint lab grid -->
+  <g stroke="#22d3ee" stroke-opacity="0.05" stroke-width="1">
+    <path d="M-300 -300H1600M-300 -150H1600M-300 0H1600M-300 150H1600M-300 300H1600M-300 450H1600M-300 600H1600M-300 750H1600"/>
+    <path d="M200 -500V805M400 -500V805M600 -500V805M800 -500V805M1000 -500V805M1200 -500V805M1400 -500V805"/>
+  </g>
+
+  <!-- background bokeh lights -->
+  <g filter="url(#bokeh)">
+    <circle cx="1460" cy="180" r="26" fill="#22d3ee" fill-opacity="0.22"/>
+    <circle cx="1530" cy="310" r="14" fill="#7ee8fa" fill-opacity="0.25"/>
+    <circle cx="760" cy="140" r="18" fill="#22d3ee" fill-opacity="0.14"/>
+    <circle cx="1290" cy="110" r="10" fill="#f5b83d" fill-opacity="0.3"/>
+    <circle cx="640" cy="420" r="22" fill="#2d7cf6" fill-opacity="0.12"/>
+    <circle cx="1560" cy="560" r="30" fill="#22d3ee" fill-opacity="0.12"/>
+  </g>
+
+  <!-- bench -->
+  <rect x="-300" y="805" width="1900" height="95" fill="url(#bench)"/>
+  <rect x="-300" y="804" width="1900" height="2" fill="url(#benchLine)"/>
+
+  <!-- liquid glow on the bench -->
+  <ellipse class="glow" cx="1090" cy="812" rx="260" ry="26" fill="#22d3ee" fill-opacity="0.35" filter="url(#soft)"/>
+  <ellipse cx="770" cy="812" rx="150" ry="18" fill="#2d7cf6" fill-opacity="0.3" filter="url(#soft)"/>
+  <ellipse cx="1430" cy="812" rx="170" ry="20" fill="#f5b83d" fill-opacity="0.22" filter="url(#soft)"/>
+
+  <!-- back left flask (blue) -->
+  <g transform="translate(770 445) scale(0.64)" opacity="0.85">
+    <g clip-path="url(#flaskClip)">
+      <rect x="-200" y="330" width="400" height="240" fill="url(#liqBlue)"/>
+      <ellipse cx="0" cy="330" rx="100" ry="8" fill="#9ccaff" fill-opacity="0.75"/>
+    </g>
+    <use href="#shell"/>
+  </g>
+
+  <!-- back right flask (gold) -->
+  <g transform="translate(1430 420) scale(0.68)" opacity="0.88">
+    <g clip-path="url(#flaskClip)">
+      <rect x="-200" y="300" width="400" height="270" fill="url(#liqGold)"/>
+      <ellipse cx="0" cy="300" rx="88" ry="8" fill="#ffe3a3" fill-opacity="0.8"/>
+      <g fill="none" stroke="#fff3cf" stroke-opacity="0.6" stroke-width="1.6">
+        <circle class="b b2" cx="-40" cy="520" r="5"/>
+        <circle class="b b4" cx="35" cy="500" r="4"/>
+      </g>
+    </g>
+    <use href="#shell"/>
+  </g>
+
+  <!-- front flask (cyan) -->
+  <ellipse class="glow" cx="1090" cy="690" rx="170" ry="110" fill="#22d3ee" fill-opacity="0.22" filter="url(#liqGlow)"/>
+  <g transform="translate(1090 250)">
+    <g clip-path="url(#flaskClip)">
+      <rect x="-200" y="320" width="400" height="250" fill="url(#liqCyan)"/>
+      <ellipse cx="0" cy="320" rx="97" ry="9" fill="#a6f3ff" fill-opacity="0.85"/>
+      <ellipse cx="0" cy="320" rx="97" ry="9" fill="none" stroke="#e8fdff" stroke-opacity="0.9" stroke-width="1.6"/>
+      <!-- bubbles -->
+      <g fill="#e8fdff" fill-opacity="0.12" stroke="#e8fdff" stroke-opacity="0.75" stroke-width="1.6">
+        <circle class="b" cx="-60" cy="530" r="6"/>
+        <circle class="b b2" cx="20" cy="540" r="4.5"/>
+        <circle class="b b3" cx="70" cy="525" r="7"/>
+        <circle class="b b4" cx="-15" cy="545" r="3.5"/>
+        <circle class="b b3" cx="-110" cy="535" r="4"/>
+        <circle class="b b2" cx="115" cy="540" r="3.5"/>
+      </g>
+    </g>
+    <use href="#shell"/>
+  </g>
+
+  <!-- reflections on the bench -->
+  <g mask="url(#reflMask)" opacity="0.6">
+    <g transform="translate(1090 1362) scale(1 -1)">
+      <g clip-path="url(#flaskClip)"><rect x="-200" y="320" width="400" height="250" fill="url(#liqCyan)"/></g>
+      <use href="#flaskPath" fill="none" stroke="#bfefff" stroke-opacity="0.5" stroke-width="2.6"/>
+    </g>
+  </g>
+</svg>
