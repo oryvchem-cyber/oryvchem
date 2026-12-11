@@ -15,6 +15,8 @@ import { MaterialWall, CATEGORY_COVERS } from "@/components/MaterialWall";
 import { materials } from "@/lib/materials";
 import { LabScene } from "@/components/chem/LabScene";
 import { CategoryArt } from "@/components/chem/CategoryArt";
+import { MoleculeField } from "@/components/chem/MoleculeField";
+import { LabExperiment } from "@/components/chem/LabExperiment";
 
 /** Consumer-goods lines that stay online but are kept off the industrial home grid. */
 const OFF_GRID = new Set(["hookah-charcoal"]);
@@ -150,6 +152,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
     )}
+    <section id="lab" className="lab-band">
+      <MoleculeField className="lab-band-field" density={0.6} />
+      <div className="wrap lab-grid">
+        <div className="section-head">
+          <div className="section-label">{d.lab.label}</div>
+          <h2 className="section-title">{d.lab.title}</h2>
+          <p>{d.lab.intro}</p>
+        </div>
+        <LabExperiment labels={d.lab} />
+      </div>
+    </section>
     </>
     ),
     capability: (
@@ -318,6 +331,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           fetchPriority="high"
           decoding="async"
         />
+        <MoleculeField className="hero-field" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><span className="dot" />{d.hero.eyebrow}</div>
