@@ -12,6 +12,7 @@ import { materialPageSchema } from "@/lib/schema";
 import { fill, getMaterial, getMaterials, materials } from "@/lib/materials";
 import { materialFaqs } from "@/lib/materialFaqs";
 import { InquiryForm } from "@/components/InquiryForm";
+import { CategoryArt } from "@/components/chem/CategoryArt";
 
 export const revalidate = 300;
 
@@ -74,8 +75,9 @@ export default async function MaterialPage({ params }: P) {
       {materialPageSchema(locale, c, m, faq, d).map((s, i) => (
         <JsonLd key={i} data={s} />
       ))}
-      <section className="page-hero">
-        <div className="wrap">
+      <section className="page-hero cat-hero">
+        <div className="wrap cat-hero-grid">
+          <div>
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href={`/${locale}`}>{d.product.home}</Link>
             <span aria-hidden="true">/</span>
@@ -91,6 +93,16 @@ export default async function MaterialPage({ params }: P) {
           <div className="hero-ctas">
             <a className="btn-primary" href="#quote">{d.product.quoteFor}</a>
             <a className="btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">{d.hero.ctaCall}</a>
+          </div>
+          </div>
+          <div className="cat-hero-art mat-hero-art">
+            <CategoryArt slug={slug} showFormula={false} />
+            {(m.formula || m.cas) && (
+              <dl className="mat-id" dir="ltr">
+                {m.formula && <div><dt>{d.material.formula}</dt><dd>{m.formula}</dd></div>}
+                {m.cas && <div><dt>{d.material.cas}</dt><dd>{m.cas}</dd></div>}
+              </dl>
+            )}
           </div>
         </div>
       </section>

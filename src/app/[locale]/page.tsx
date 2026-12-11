@@ -13,6 +13,8 @@ import { homeSchema } from "@/lib/schema";
 import { InquiryForm } from "@/components/InquiryForm";
 import { MaterialWall, CATEGORY_COVERS } from "@/components/MaterialWall";
 import { materials } from "@/lib/materials";
+import { LabScene } from "@/components/chem/LabScene";
+import { CategoryArt } from "@/components/chem/CategoryArt";
 
 /** Consumer-goods lines that stay online but are kept off the industrial home grid. */
 const OFF_GRID = new Set(["hookah-charcoal"]);
@@ -40,6 +42,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ["4", d.trust.languages],
     ["COA · SDS · TDS", d.trust.documents],
   ];
+  // Featured: the first product pages of each category that has them, from the real catalogue data.
+  const featuredCats = gridCats.filter((c) => materials.some((m) => m.category === c.slug));
+  const featured = featuredCats.flatMap((c) => materials.filter((m) => m.category === c.slug).slice(0, 3));
 
   const sections: Record<HomeSectionId, React.ReactNode> = {
     answer: (
@@ -59,7 +64,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     </section>
     ),
     categories: (
-    <section id="categories">
+    <>
+    <section id="categories" className="cats-band">
       <div className="wrap">
         <div className="section-head">
           <div className="section-label">{d.categories.label}</div>
@@ -69,23 +75,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="cat-grid">
           {gridCats.map((c) => {
             const cover = CATEGORY_COVERS[c.slug];
+            const count = materials.filter((m) => m.category === c.slug).length;
             return (
               <Link key={c.slug} href={`/${locale}/products/${c.slug}`} className="cat-card has-photo">
-                {cover ? (
-                  <span className="cat-photo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                <span className="cat-photo" aria-hidden="true">
+                  {cover && (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={typeof cover === "string" ? cover : `/media/${cover}`} alt="" loading="lazy" decoding="async" />
-                  </span>
-                ) : (
-                  <span className="cat-photo cat-photo-blank" aria-hidden="true">
-                    <span className="cat-glyph">+</span>
-                  </span>
-                )}
-                {c.code && <span className="cat-tab">{c.code}</span>}
+                  )}
+                  <CategoryArt slug={c.slug} />
+                </span>
+                <span className="cat-meta">
+                  {c.code && <span className="cat-tab" dir="ltr">{c.code}</span>}
+                  {count > 0 && <span className="cat-count">{count} {d.catalog.sheets.toLowerCase()}</span>}
+                </span>
                 <h3>{c.name}</h3>
                 <p>{c.short}</p>
                 <div className="cat-examples">{c.examples.join(" · ")}</div>
-                <span className="more">{d.categories.more} <b aria-hidden="true">→</b></span>
+                <span className="more">{d.catalog.explore} <b aria-hidden="true">→</b></span>
               </Link>
             );
           })}
@@ -103,6 +110,47 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         )}
       </div>
     </section>
+    {featured.length > 0 && (
+      <section id="featured" className="featured">
+        <div className="wrap featured-grid">
+          <div>
+            <div className="section-head">
+              <div className="section-label">{d.featured.label}</div>
+              <h2 className="section-title">{d.featured.title}</h2>
+              <p>{d.featured.intro}</p>
+            </div>
+            <ul className="feat-list">
+              {featured.map((m) => {
+                const t = m.text[locale];
+                return (
+                  <li key={m.slug}>
+                    <Link href={`/${locale}/products/${m.category}/${m.slug}`}>
+                      <span className="pc-code" dir="ltr">{m.code}</span>
+                      <strong>{t.name.replace(/\s*\(.*\)\s*$/, "")}</strong>
+                      <span className="feat-spec">{t.grade}</span>
+                      {m.cas && <span className="feat-cas" dir="ltr">CAS {m.cas}</span>}
+                      <b aria-hidden="true">→</b>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="feat-more">
+              {featuredCats.map((c, i) => (
+                <Fragment key={c.slug}>
+                  {i > 0 && " · "}
+                  <Link href={`/${locale}/products/${c.slug}`}>{d.featured.all.replace("{category}", c.name)}</Link>
+                </Fragment>
+              ))}
+            </p>
+          </div>
+          <div className="featured-visual">
+            <MaterialWall locale={locale} />
+          </div>
+        </div>
+      </section>
+    )}
+    </>
     ),
     capability: (
     <section id="capability" className="alt">
@@ -258,7 +306,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         ))}
 
       {/* HERO */}
-      <section className="hero">
+      <section className="hero has-photo">
+        {/* Lab photo behind the hero; it is the page's largest image, so it loads first. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="hero-photo"
+          src="/hero/lab-hero.webp"
+          srcSet="/hero/lab-hero-900.webp 900w, /hero/lab-hero.webp 1535w"
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><span className="dot" />{d.hero.eyebrow}</div>
@@ -276,7 +335,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ul>
           </div>
           <div className="hero-visual">
-          <MaterialWall locale={locale} />
+            <LabScene glassware={false} />
           </div>
         </div>
       </section>
