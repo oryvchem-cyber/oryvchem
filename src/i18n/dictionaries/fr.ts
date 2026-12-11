@@ -26,7 +26,7 @@ export const fr: Dict = {
       "agent de sourcing chimie Chine",
     ],
   },
-  nav: {
+ nav: {
     categories: "Produits",
     capability: "Sourcing",
     process: "Processus",
@@ -386,7 +386,22 @@ export const fr: Dict = {
     title: "Fiches produits avec spécifications typiques",
     intro: "Une sélection des produits que nous sourçons le plus souvent, chacun avec sa fiche : n° CAS, qualité, forme et emballage export.",
     all: "Tout voir dans {category}",
-  },  insights: {
+  },
+  lab: {
+    label: "AU LABORATOIRE",
+    title: "La chimie, étape par étape",
+    intro: "Versez une solution, ajoutez une poudre, puis lancez la réaction. Derrière chaque commande que nous sourçons, il y a des spécifications comme celles-ci : concentration, forme, pureté.",
+    pour: "Verser la solution",
+    powder: "Ajouter la poudre",
+    react: "Lancer la réaction",
+    reset: "Réinitialiser",
+    idle: "Paillasse prête",
+    pouring: "Versement de la solution…",
+    adding: "Ajout de la poudre…",
+    reacting: "Réaction en cours…",
+    done: "Réaction terminée",
+  },
+  insights: {
     label: "ANALYSES",
     title: "Guides de sourcing et notes de marché",
     intro: "Guides pratiques pour acheter des produits chimiques et des biens manufacturés en Chine : documents, contrôle qualité, transport et conformité.",

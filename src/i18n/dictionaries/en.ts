@@ -24,7 +24,7 @@ export const en = {
       "chemical sourcing agent China",
     ],
   },
-  nav: {
+ nav: {
     categories: "Products",
     capability: "Sourcing",
     process: "Process",
@@ -384,7 +384,22 @@ export const en = {
     title: "Product pages with typical specifications",
     intro: "A selection of the products we source most often, each with its own page: CAS number, grade, form and export packing.",
     all: "See all in {category}",
-  },  insights: {
+  },
+  lab: {
+    label: "INSIDE THE LAB",
+    title: "Chemistry, one step at a time",
+    intro: "Pour a solution, tip in a powder, then start the reaction. Behind every order we source there are specs like these: concentration, form, purity.",
+    pour: "Pour solution",
+    powder: "Add powder",
+    react: "Start reaction",
+    reset: "Reset",
+    idle: "Bench ready",
+    pouring: "Pouring the solution…",
+    adding: "Adding the powder…",
+    reacting: "Reaction in progress…",
+    done: "Reaction complete",
+  },
+  insights: {
     label: "INSIGHTS",
     title: "Sourcing insights & market notes",
     intro: "Practical guides on buying chemicals and manufactured goods from China — documents, quality control, shipping and compliance.",

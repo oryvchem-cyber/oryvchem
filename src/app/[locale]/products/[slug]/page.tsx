@@ -12,6 +12,7 @@ import { productPageSchema } from "@/lib/schema";
 import { InquiryForm } from "@/components/InquiryForm";
 import { getMaterials } from "@/lib/materials";
 import { CategoryArt } from "@/components/chem/CategoryArt";
+import { MoleculeField } from "@/components/chem/MoleculeField";
 import { CategoryCatalog, type CatalogItem } from "@/components/CategoryCatalog";
 
 export const revalidate = 300;
@@ -92,6 +93,7 @@ export default async function ProductPage({ params }: P) {
         <JsonLd key={i} data={s} />
       ))}
       <section className="page-hero cat-hero">
+        <MoleculeField className="hero-field" density={0.7} />
         <div className="wrap cat-hero-grid">
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">

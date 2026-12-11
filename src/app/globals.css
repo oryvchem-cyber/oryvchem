@@ -723,3 +723,146 @@ footer .brand { margin-bottom: 14px; }
 }
 /* phones: keep the hex grid but drop the fixed glows (cheaper scrolling) */
 @media (max-width: 760px) { body { background-attachment: scroll; } .facts, .cat-card, .market, .flow li, .pc a, .feat-list a, .faq details { backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* =====================================================================
+   Interactive chemistry layer (Dec 2026)
+   ===================================================================== */
+
+/* molecule field (canvas) */
+.mol-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-field { z-index: 0; opacity: 0.8; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 40%, #000 62%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 40%, #000 62%); }
+[dir="rtl"] .hero-field { -webkit-mask-image: linear-gradient(-90deg, transparent 0%, rgba(0, 0, 0, 0.25) 40%, #000 62%); mask-image: linear-gradient(-90deg, transparent 0%, rgba(0, 0, 0, 0.25) 40%, #000 62%); }
+@media (max-width: 960px) { .hero-field, [dir="rtl"] .hero-field { -webkit-mask-image: none; mask-image: none; opacity: 0.35; } }
+.page-hero.cat-hero { isolation: isolate; }
+.page-hero .hero-field { z-index: -1; opacity: 0.55; }
+
+/* buttons: a hover "reaction" and a liquid that fills the button when pressed */
+.btn-primary, .nav-cta { background-size: 200% 200%; background-image: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 50%, var(--cyan) 100%); }
+.btn-primary:hover, .nav-cta:hover { animation: react 2.4s ease infinite; }
+@keyframes react { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.btn-ghost, .btn-wa { position: relative; overflow: hidden; }
+.btn-ghost:hover { box-shadow: var(--glow), inset 0 0 22px -8px rgba(34, 211, 238, 0.6); }
+.btn-pour { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; z-index: 0; }
+.btn-pour::before {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 160%;
+  background: radial-gradient(120% 60% at var(--x, 50%) 0%, rgba(255, 255, 255, 0.55), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12));
+  border-radius: 45% 45% 0 0 / 18% 18% 0 0;
+  transform: translateY(100%); animation: fillUp 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.btn-ghost .btn-pour::before, .labx-btn .btn-pour::before { background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(59, 130, 246, 0.25)); }
+@keyframes fillUp { 0% { transform: translateY(100%); opacity: 1; } 60% { transform: translateY(20%); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+.btn-pour i { position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); opacity: 0; animation: btnBub 0.75s ease-out forwards; }
+@keyframes btnBub { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-34px) scale(1.2); opacity: 0; } }
+.btn-primary > *, .nav-cta > * { position: relative; z-index: 1; }
+
+/* category cards: staggered entrance, hover chemistry, opening state */
+.cat-grid .cat-card.rv, .catalog-grid .pc.rv { transform: translateY(36px) scale(0.94); filter: blur(4px); transition: opacity 0.7s ease var(--rv-delay, 0ms), transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms), filter 0.7s ease var(--rv-delay, 0ms); }
+.cat-grid .cat-card.rv.rv-in, .catalog-grid .pc.rv.rv-in { transform: none; filter: none; }
+.cat-card .ca-atom { transform-box: fill-box; transform-origin: center; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+a.cat-card:hover .ca-atom { animation: atomPop 1.6s ease-in-out infinite; }
+a.cat-card:hover .ca-atom:nth-of-type(2n) { animation-delay: 0.2s; }
+a.cat-card:hover .ca-atom:nth-of-type(3n) { animation-delay: 0.4s; }
+@keyframes atomPop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.28); } }
+a.cat-card:hover .ca-bond { stroke: #b6f6ff; }
+a.cat-card:hover .ca-gold circle { animation: goldPulse 1.2s ease-in-out infinite; }
+@keyframes goldPulse { 0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 184, 61, 0.7)); } 50% { filter: drop-shadow(0 0 12px rgba(245, 184, 61, 1)); } }
+.cat-photo .cat-art { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+a.cat-card:hover .cat-photo .cat-art { transform: scale(1.06) rotate(-1.5deg); }
+a.cat-card.is-opening, .pc a.is-opening, .feat-list a.is-opening { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 50px -10px rgba(34, 211, 238, 0.9); transform: scale(0.985); }
+
+/* category page art: bonds stretch apart and snap back on hover / tap */
+.cat-hero-art .ca-atom { transform-box: fill-box; transform-origin: center; }
+.cat-hero-art:hover .ca-draw, .cat-hero-art:active .ca-draw { animation: redraw 1.2s ease-out, breathe 2.4s ease-in-out infinite; transform-origin: 50% 50%; transform-box: view-box; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.cat-hero-art:hover .ca-atom { animation: atomPop 1.8s ease-in-out infinite; }
+
+/* page-change veil: a hexagonal molecule bursts out from the click */
+.mol-veil { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), rgba(34, 211, 238, 0.28), rgba(5, 11, 22, 0.9) 40%, rgba(5, 11, 22, 0.98) 70%); clip-path: circle(0 at var(--x) var(--y)); animation: veilIn 0.45s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.mol-veil.out { animation: veilOut 0.5s ease forwards; }
+@keyframes veilIn { to { clip-path: circle(150% at var(--x) var(--y)); } }
+@keyframes veilOut { from { clip-path: circle(150% at var(--x) var(--y)); opacity: 1; } to { clip-path: circle(150% at var(--x) var(--y)); opacity: 0; } }
+.mol-veil svg { position: absolute; left: var(--x); top: var(--y); width: 180px; height: 180px; margin: -90px 0 0 -90px; overflow: visible; animation: veilMol 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.mol-veil polygon, .mol-veil line, .mol-veil circle { fill: none; stroke: var(--cyan-2); stroke-width: 2; filter: drop-shadow(0 0 6px var(--cyan)); }
+.mol-veil circle[cy] { fill: var(--gold); stroke: var(--gold-2); }
+@keyframes veilMol { from { transform: scale(0.3) rotate(-60deg); opacity: 0; } 40% { opacity: 1; } to { transform: scale(1.6) rotate(30deg); opacity: 0.9; } }
+
+/* ---------- lab bench section ---------- */
+.lab-band { overflow: hidden; border-block: 1px solid var(--line); background: radial-gradient(700px 420px at 70% 60%, rgba(34, 211, 238, 0.12), transparent 70%), linear-gradient(180deg, rgba(8, 20, 42, 0.5), rgba(5, 11, 22, 0.2)); }
+.lab-band-field { opacity: 0.5; }
+.lab-band .wrap { position: relative; }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.lab-grid .section-head { margin-bottom: 0; }
+@media (max-width: 960px) { .lab-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+.labx { --lx-a: #22d3ee; --lx-b: #1d4ed8; position: relative; border: 1px solid var(--line-2); border-radius: 18px; padding: 14px 14px 18px;
+  background: radial-gradient(circle at 60% 70%, rgba(34, 211, 238, 0.12), transparent 65%), var(--panel); box-shadow: 0 0 70px -30px rgba(34, 211, 238, 0.7); }
+.labx::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--hex); opacity: 1.2; pointer-events: none; }
+.labx.reacted { --lx-a: #f5b83d; --lx-b: #c2410c; }
+.labx-svg { position: relative; display: block; width: 100%; height: auto; max-height: 420px; }
+.labx-bench { stroke: rgba(103, 232, 249, 0.35); stroke-width: 1.5; }
+.labx-halo { transition: opacity 0.6s; opacity: 0.6; }
+.phase-react .labx-halo { opacity: 1; animation: halo 1.2s ease-in-out infinite; }
+@keyframes halo { 50% { opacity: 0.55; } }
+.labx-glass { fill: url(#lx-glass); stroke: rgba(190, 240, 255, 0.8); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35)); }
+.labx-rim { fill: rgba(190, 240, 255, 0.12); stroke: rgba(190, 240, 255, 0.7); stroke-width: 1.5; }
+.labx-tick { stroke: rgba(190, 240, 255, 0.55); stroke-width: 1.3; }
+.labx-shine { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 3; stroke-linecap: round; }
+.labx-liquid { transition: transform 1.9s cubic-bezier(0.35, 0.1, 0.25, 1); }
+.labx-liquid-body, .labx-wave { fill: var(--lx-a); fill-opacity: 0.62; transition: fill 1.6s ease; }
+.labx-liquid-body { fill: url(#lx-stream); }
+.labx-wave { animation: wave 3.2s ease-in-out infinite alternate; }
+.phase-pour .labx-wave, .phase-react .labx-wave { animation-duration: 0.9s; }
+.labx-flask { transition: filter 0.8s; }
+.phase-react .labx-flask { filter: drop-shadow(0 0 18px var(--lx-a)); }
+.reacted .labx-flask { filter: drop-shadow(0 0 10px rgba(245, 184, 61, 0.55)); }
+.labx-powder { fill: #efe3c6; fill-opacity: 0.9; transition: y 1.6s ease, fill-opacity 1.2s; }
+.labx-bub { fill: none; stroke: rgba(230, 252, 255, 0.85); stroke-width: 1.2; animation: lxBub 3.2s ease-in infinite; transform-box: fill-box; opacity: 0; }
+@keyframes lxBub { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(calc(var(--rise) * -1)) scale(1.15); opacity: 0; } }
+.phase-react .labx-bub { animation-duration: 0.9s; stroke: #fff6dc; }
+.phase-pour .labx-bub { animation-duration: 1.6s; }
+.labx-tbub { fill: rgba(255, 255, 255, 0.8); animation: tBub 2.6s ease-in infinite; transform-box: fill-box; }
+@keyframes tBub { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
+
+/* beaker tilts about its spout (306, 62) */
+.labx-beaker { transform-box: view-box; transform-origin: 306px 62px; transition: transform 0.55s cubic-bezier(0.5, 0, 0.3, 1); }
+.phase-pour .labx-beaker { transform: rotate(-62deg); transition-duration: 0.45s; }
+.labx-beaker-liquid { fill: #22d3ee; fill-opacity: 0.6; transition: y 1.8s ease; }
+.labx-stream { stroke: var(--lx-a); stroke-width: 0; stroke-linecap: round; stroke-dasharray: 10 8; filter: drop-shadow(0 0 6px var(--lx-a)); transition: stroke-width 0.3s; animation: flow 0.35s linear infinite; }
+.labx-stream.on { stroke-width: 6; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+
+/* powder vial tips over the neck, grains fall in */
+.labx-vial { transform-box: view-box; transform-origin: 334px 60px; transition: transform 0.5s cubic-bezier(0.5, 0, 0.3, 1); }
+.phase-powder .labx-vial { transform: rotate(-58deg) translate(-6px, -4px); }
+.labx-grains circle { fill: #f6ead0; opacity: 0; }
+.phase-powder .labx-grains circle { animation: grain 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) 2; }
+@keyframes grain { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(var(--fall)); opacity: 0; } }
+
+/* vapour */
+.labx-vapour path { fill: none; stroke: rgba(207, 250, 254, 0.55); stroke-width: 7; stroke-linecap: round; opacity: 0; }
+.phase-react .labx-vapour path, .reacted .labx-vapour path { animation: vapour 3s ease-out infinite; }
+.reacted:not(.phase-react) .labx-vapour path { animation-duration: 5s; stroke: rgba(255, 228, 170, 0.35); }
+@keyframes vapour { 0% { transform: translateY(14px); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(-30px); opacity: 0; } }
+
+.labx-ui { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 8px 6px 0; }
+.labx-status { margin: 0; display: flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 0.8rem; color: var(--cyan-2); }
+[dir="rtl"] .labx-status { font-family: var(--sans); font-size: 0.88rem; }
+.labx-led { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.phase-pour .labx-led, .phase-powder .labx-led, .phase-react .labx-led { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: pulse 1s infinite; }
+.labx-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.labx-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.86rem; font-weight: 600;
+  color: #fff; background: rgba(34, 211, 238, 0.08); border: 1px solid var(--line-2); transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s; }
+.labx-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--cyan-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.labx-btn:hover:not(:disabled) { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); box-shadow: var(--glow); }
+.labx-btn:hover:not(:disabled) .drip { animation: drip 0.8s ease-in infinite; }
+@keyframes drip { 0% { transform: translateY(-3px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+.labx-btn.gold { border-color: rgba(245, 184, 61, 0.55); background: rgba(245, 184, 61, 0.1); }
+.labx-btn.gold svg { stroke: var(--gold-2); }
+.labx-btn.gold:hover:not(:disabled) { background: rgba(245, 184, 61, 0.18); border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245, 184, 61, 0.4), 0 0 26px -6px rgba(245, 184, 61, 0.8); }
+.labx-btn.ghost { background: transparent; border-color: var(--line); color: var(--muted); }
+.labx-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+@media (max-width: 560px) { .labx-btn { padding: 9px 11px; font-size: 0.8rem; } .labx-ui { justify-content: center; } }
+
+/* hero formulas drift a little more */
+.lab-formula { animation: twinkle 6s ease-in-out infinite, drift 14s ease-in-out infinite; transform-box: fill-box; }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -10px); } }
